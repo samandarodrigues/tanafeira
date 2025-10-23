@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'login_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,6 +7,11 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F5F5),
+      appBar: AppBar(
+        title: const Text('TaNaFeira 🛒'),
+        backgroundColor: const Color(0xFF2E7D32), // verde escuro
+        centerTitle: true,
+      ),
       body: SafeArea(
         child: Center(
           child: Padding(
@@ -15,83 +19,59 @@ class HomePage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Logo ou nome do app
+                // Frase de destaque
                 const Text(
-                  'TaNaFeira 🛒',
-                  style: TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF2E7D32),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                const Text(
-                  'Compare preços e descubra as melhores ofertas da sua feira!',
+                  'Chegou, comprou, levou — direto da roça para sua mesa',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black54,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black87,
                   ),
                 ),
                 const SizedBox(height: 48),
 
-                // Botão "Entrar"
+                // Botão "Sou Vendedor" (amarelo)
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => const LoginPage()),
-                      );
+                      // Aqui vai para a tela do vendedor
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF388E3C),
-                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      backgroundColor: const Color(0xFFFFC107), // amarelo agradável
+                      padding: const EdgeInsets.symmetric(vertical: 18),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: const Text(
-                      'Entrar',
-                      style: TextStyle(fontSize: 18, color: Colors.white),
+                      'Sou Vendedor',
+                      style: TextStyle(fontSize: 20, color: Colors.black87),
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 16),
+                const SizedBox(height: 24),
 
-                // Botão "Cadastrar"
+                // Botão "Sou Comprador" (verde)
                 SizedBox(
                   width: double.infinity,
-                  child: OutlinedButton(
+                  child: ElevatedButton(
                     onPressed: () {
-                      // Aqui depois colocamos a tela de cadastro
+                      // Aqui vai para a tela do comprador
                     },
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      side: const BorderSide(color: Color(0xFF388E3C)),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF4CAF50), // verde claro
+                      padding: const EdgeInsets.symmetric(vertical: 18),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: const Text(
-                      'Cadastrar',
-                      style: TextStyle(fontSize: 18, color: Color(0xFF388E3C)),
+                      'Sou Comprador',
+                      style: TextStyle(fontSize: 20, color: Colors.white),
                     ),
-                  ),
-                ),
-
-                const SizedBox(height: 40),
-
-                // (Opcional) botão extra
-                TextButton(
-                  onPressed: () {
-                    // Ex: abrir tela Sobre ou Ajuda
-                  },
-                  child: const Text(
-                    'Sobre o TaNaFeira',
-                    style: TextStyle(color: Colors.black54),
                   ),
                 ),
               ],
