@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:app_tanafeira/app/comprador/login_comprador.dart';
+import 'package:app_tanafeira/app/vendedor/login_vendedor.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -9,7 +11,7 @@ class HomePage extends StatelessWidget {
       backgroundColor: const Color(0xFFF5F5F5),
       appBar: AppBar(
         title: const Text('TaNaFeira 🛒'),
-        backgroundColor: const Color(0xFF2E7D32), // verde escuro
+        backgroundColor: const Color(0xFF2E7D32),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -19,7 +21,6 @@ class HomePage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Frase de destaque
                 const Text(
                   'Chegou, comprou, levou — direto da roça para sua mesa',
                   textAlign: TextAlign.center,
@@ -31,15 +32,20 @@ class HomePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 48),
 
-                // Botão "Sou Vendedor" (amarelo)
+                // Botão "Sou Vendedor"
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      // Aqui vai para a tela do vendedor
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginVendedor(),
+                        ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFC107), // amarelo agradável
+                      backgroundColor: const Color(0xFFFFC107),
                       padding: const EdgeInsets.symmetric(vertical: 18),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -54,15 +60,20 @@ class HomePage extends StatelessWidget {
 
                 const SizedBox(height: 24),
 
-                // Botão "Sou Comprador" (verde)
+                // Botão "Sou Comprador"
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      // Aqui vai para a tela do comprador
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginComprador(),
+                        ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF4CAF50), // verde claro
+                      backgroundColor: const Color(0xFF4CAF50),
                       padding: const EdgeInsets.symmetric(vertical: 18),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
