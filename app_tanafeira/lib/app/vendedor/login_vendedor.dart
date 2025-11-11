@@ -1,15 +1,89 @@
 import 'package:flutter/material.dart';
-// Importe a tela de cadastro do vendedor aqui
-// import 'package:app_tanafeira/app/vendedor/cadastro_vendedor.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:app_tanafeira/app/vendedor/cadastro_vendedor.dart';
 
-class LoginVendedor extends StatelessWidget {
+class LoginVendedor extends StatefulWidget {
   const LoginVendedor({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final TextEditingController emailController = TextEditingController();
-    final TextEditingController senhaController = TextEditingController();
+  State<LoginVendedor> createState() => _LoginVendedorState();
+}
 
+class _LoginVendedorState extends State<LoginVendedor> {
+  final supabase = Supabase.instance.client;
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController senhaController = TextEditingController();
+
+  bool _isLoading = false;
+
+  Future<void> _login() async {
+    final email = emailController.text.trim();
+    final senha = senhaController.text;
+
+    if (email.isEmpty || senha.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Preencha todos os campos')),
+      );
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      final response = await supabase.auth.signInWithPassword(
+        email: email,
+        password: senha,
+      );
+
+      if (response.session == null) {
+        throw Exception('Erro ao autenticar');
+      }
+
+      // Verifica se o e-mail está na tabela vendedor
+      final vendedor = await supabase
+          .from('vendedor')
+          .select()
+          .eq('email', email)
+          .maybeSingle();
+
+      if (vendedor == null) {
+        setState(() => _isLoading = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Este e-mail não pertence a um vendedor')),
+        );
+        return;
+      }
+
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Login realizado com sucesso!')),
+      );
+      // Navegar para a tela do vendedor, se quiser
+
+    } on AuthException catch (e) {
+      setState(() => _isLoading = false);
+
+      String mensagemErro = e.message?.toLowerCase() ?? '';
+
+      if (mensagemErro.contains('invalid login credentials')) {
+        mensagemErro = 'Senha incorreta';
+      } else {
+        mensagemErro = 'Erro: ${e.message}';
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(mensagemErro)),
+      );
+    } catch (e) {
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Erro inesperado: ${e.toString()}')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Login do Vendedor'),
@@ -45,30 +119,32 @@ class LoginVendedor extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
-                  // Aqui você pode validar e fazer login
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Login realizado!')),
-                  );
-                },
+                onPressed: _isLoading ? null : _login,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFC107),
                   padding: const EdgeInsets.symmetric(vertical: 16),
                 ),
-                child: const Text('Entrar', style: TextStyle(fontSize: 18)),
+                child: _isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text('Entrar', style: TextStyle(fontSize: 18)),
               ),
             ),
             const SizedBox(height: 16),
-            GestureDetector(
-              onTap: () {
-                // Navegar para a tela de cadastro do vendedor
-                // Navigator.push(context, MaterialPageRoute(builder: (_) => const CadastroVendedor()));
-              },
-              child: const Text(
-                'Não tem conta? Cadastre-se',
-                style: TextStyle(
-                  color: Colors.blue,
-                  decoration: TextDecoration.underline,
+            MouseRegion(
+              cursor: SystemMouseCursors.click,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CadastroVendedor()),
+                  );
+                },
+                child: const Text(
+                  'Não tem conta? Cadastre-se',
+                  style: TextStyle(
+                    color: Colors.blue,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
             ),

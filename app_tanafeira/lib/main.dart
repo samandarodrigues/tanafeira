@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/pages/home_page.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://hgfyfjfdmlbjrmxusanf.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnZnlmamZkbWxianJteHVzYW5mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4Mjk4ODEsImV4cCI6MjA3ODQwNTg4MX0.z-SswvKp-_3Diak6K5amN1TH52kZghVcbS8DmOi6Hzs',
+  );
+
   runApp(const TaNaFeiraApp());
 }
 
